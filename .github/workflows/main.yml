@@ -39,6 +39,25 @@ jobs:
         run: |
           pip install fdroidserver pyyaml
 
+      - name: Préparer la configuration et le keystore F-Droid
+        env:
+          FDROID_KEYSTORE_B64: ${{ secrets.FDROID_KEYSTORE_B64 }}
+          FDROID_KEYALIAS: ${{ secrets.FDROID_KEYALIAS }}
+          FDROID_KEYSTOREPASS: ${{ secrets.FDROID_KEYSTOREPASS }}
+          FDROID_KEYPASS: ${{ secrets.FDROID_KEYPASS }}
+        run: |
+          echo "$FDROID_KEYSTORE_B64" | base64 -d > fdroid/keystore.p12
+          cat <<EOF > fdroid/config.yml
+          repo_url: "https://franckrichard01.github.io/WinStars3-FDroid/fdroid/repo"
+          repo_name: "WinStars 3 F-Droid Repo"
+          repo_description: "Dépôt officiel F-Droid pour WinStars 3"
+          keystore: keystore.p12
+          repo_keyalias: "$FDROID_KEYALIAS"
+          keystorepass: "$FDROID_KEYSTOREPASS"
+          keypass: "$FDROID_KEYPASS"
+          EOF
+          chmod 600 fdroid/config.yml fdroid/keystore.p12
+
       - name: Générer l'index du dépôt F-Droid
         run: |
           cd fdroid
