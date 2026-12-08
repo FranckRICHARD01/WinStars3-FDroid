@@ -46,7 +46,8 @@ jobs:
           FDROID_KEYSTOREPASS: ${{ secrets.FDROID_KEYSTOREPASS }}
           FDROID_KEYPASS: ${{ secrets.FDROID_KEYPASS }}
         run: |
-          echo "$FDROID_KEYSTORE_B64" | base64 -d > fdroid/keystore.p12
+          printf '%s' "$FDROID_KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > fdroid/keystore.p12
+          ls -lh fdroid/keystore.p12
           cat <<EOF > fdroid/config.yml
           repo_url: "https://franckrichard01.github.io/WinStars3-FDroid/fdroid/repo"
           repo_name: "WinStars 3 F-Droid Repo"
@@ -57,7 +58,7 @@ jobs:
           keypass: "$FDROID_KEYPASS"
           EOF
           chmod 600 fdroid/config.yml fdroid/keystore.p12
-
+          
       - name: Générer l'index du dépôt F-Droid
         run: |
           cd fdroid
