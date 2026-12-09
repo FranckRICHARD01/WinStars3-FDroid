@@ -49,7 +49,7 @@ jobs:
           printf '%s' "$FDROID_KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > fdroid/keystore.p12
           ls -lh fdroid/keystore.p12
           cat <<EOF > fdroid/config.yml
-          repo_url: "https://franckrichard01.github.io/WinStars3-FDroid/fdroid/repo"
+          repo_url: "https://franckrichard01.github.io/WinStars3-FDroid/repo"
           repo_name: "WinStars 3 F-Droid Repo"
           repo_description: "Dépôt officiel F-Droid pour WinStars 3"
           keystore: keystore.p12
